@@ -1,0 +1,30 @@
+{
+ "name": "Karman Çorman",
+ "short_name": "Karman Çorman",
+ "description": "Üç malzeme seç, melez bir canavar çıksın. Adını koy, besle, giydir, oynat, fal baktır, çıkartmasını yap. Her gün gelene şef Loop salatalık keser.",
+ "lang": "tr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#fffdf7",
+ "theme_color": "#fffdf7",
+ "icons": [
+  {
+   "src": "ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
