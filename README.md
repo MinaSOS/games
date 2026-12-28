@@ -8,7 +8,7 @@ Telefonda tek parmakla oynanan dört tarayıcı oyunu. Kurulum yok, her oyun tek
 
 **Üst Komşu** Kulaklıklı bir kedi gece provası yapıyor, üst gezegenin sakinleri terlikleriyle kat kat aşağı iniyor. Basılı tutup sürükle, kedi nota ateşlesin.
 
-**Ey Ahali** Köyde bir koyun kayboldu ve suçlu sensin. Vampir ya da kurt adam ol, dirgenli, meşaleli, sarımsaklı köylülere karşı şafağa kadar dayan.
+**Ey Ahali** Köyde bir koyun kayboldu ve suçlu sensin. Vampir ya da kurt adam ol, dirgenli, meşaleli, sarımsaklı köylülere karşı şafağa kadar dayan. İki gece var: kır gecesi ve kar gecesi. Karda göller donar, köylüler buzda düşer, Noel Baba ile Loopo paket bırakır, sonunda muhtarın kardan adamı yürür.
 
 Bilgisayarda ok tuşları ve boşluk tuşu çalışır. Üst Komşu ve Ey Ahali'nin zorluk ayarları kodlarının en başında, Kanım Kaynadı'nınki `ZOR` satırında durur.
 
@@ -28,7 +28,7 @@ Four one-thumb browser games for your phone. Nothing to install, each game is a 
 
 **Upstairs Neighbors** A cat in headphones is rehearsing at night, and the residents of the planet upstairs are coming down floor by floor in their slippers. Hold and drag, and the cat fires notes.
 
-**Hear Ye** A sheep has gone missing and you are the culprit. Be a vampire or a werewolf and hold out until dawn against villagers with pitchforks, torches and garlic.
+**Hear Ye** A sheep has gone missing and you are the culprit. Be a vampire or a werewolf and hold out until dawn against villagers with pitchforks, torches and garlic. There are two nights to choose from. On the snow night the ponds freeze, villagers slip on the ice, Santa and Loopo drop parcels, and in the end the Mayor's snowman starts walking.
 
 On a computer the arrow keys and the space bar work. The games open in your phone's language, and the TR / EN button switches between Turkish and English.
 
