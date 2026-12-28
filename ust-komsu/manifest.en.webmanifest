@@ -1,0 +1,30 @@
+{
+ "name": "Upstairs Neighbors",
+ "short_name": "Upstairs Neighbors",
+ "description": "A cat in headphones, rehearsing at night, against the neighbors coming down from the planet upstairs.",
+ "lang": "en",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ff5a45",
+ "theme_color": "#1d2673",
+ "icons": [
+  {
+   "src": "ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

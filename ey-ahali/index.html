@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ey Ahali</title>
-<meta name="description" content="Vampir ya da kurt adam ol, dirgenli, meşaleli, sarımsaklı köylülere karşı sabaha kadar dayan. Telefonda tek parmakla oynanır.">
-<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="Ey Ahali"><meta property="og:description" content="Vampir ya da kurt adam ol, dirgenli, meşaleli, sarımsaklı köylülere karşı sabaha kadar dayan. Telefonda tek parmakla oynanır."><meta property="og:url" content="https://minasos.github.io/games/ey-ahali/"><meta property="og:image" content="https://minasos.github.io/games/ey-ahali/kapak.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Vampir ya da kurt adam ol, dirgenli, meşaleli, sarımsaklı köylülere karşı sabaha kadar dayan. Telefonda tek parmakla oynanır. Be a vampire or a werewolf and hold out until dawn against villagers with pitchforks, torches and garlic.">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:locale:alternate" content="en_US"><meta property="og:title" content="Ey Ahali / Hear Ye"><meta property="og:description" content="Vampir ya da kurt adam ol, dirgenli, meşaleli, sarımsaklı köylülere karşı sabaha kadar dayan. Telefonda tek parmakla oynanır. Be a vampire or a werewolf and hold out until dawn against villagers with pitchforks, torches and garlic."><meta property="og:url" content="https://minasos.github.io/games/ey-ahali/"><meta property="og:image" content="https://minasos.github.io/games/ey-ahali/kapak.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Ey Ahali">
 <meta name="theme-color" content="#150d17">
@@ -15,6 +15,7 @@
 html,body{height:100%;margin:0;overflow:hidden;background:var(--lead)}
 body{color:var(--bone);font:500 17px/1.3 Grenze,Georgia,serif;-webkit-text-size-adjust:100%}
 [hidden]{display:none!important}
+html:not([data-dil]) body{visibility:hidden}
 #stage{position:relative;height:100%;overflow:hidden;background:#352c4a;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #fg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #probe{position:absolute;visibility:hidden;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
@@ -35,11 +36,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </head>
 <body>
 <main id="stage">
-  <canvas id="fg" role="img" aria-label="Oyun alanı: gece vakti vitray kırlarda kahramanın ve öfkeli köylüler"></canvas>
+  <canvas id="fg" role="img" data-ca aria-label="Oyun alanı: gece vakti vitray kırlarda kahramanın ve öfkeli köylüler"></canvas>
 
   <style>
   #start{position:absolute;inset:0;display:flex;flex-direction:column;gap:calc(var(--u)*9);width:min(100%,calc(var(--u)*430));margin:auto;padding:calc(var(--u)*(var(--t) + 40)) calc(var(--u)*16) calc(var(--u)*(var(--b) + 98))}
   #start h1{font-size:calc(var(--u)*76);line-height:.82;letter-spacing:-.01em}
+  [data-dil=en] #start h1{padding-bottom:.11em}
   #start .ferman p{margin-top:calc(var(--u)*9);font-size:max(15px,calc(var(--u)*17));line-height:1.2;font-weight:600;text-wrap:balance}
   .sor{display:flex;align-items:center;gap:8px}.sor h2{flex:1;font-size:calc(var(--u)*27);line-height:1}
   .wins{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*12)}
@@ -50,17 +52,21 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   .win em{font-style:normal;font-weight:700;color:var(--gold);font-size:max(13px,calc(var(--u)*14.5));line-height:1.2;min-height:1.2em}
   .win:hover{transform:translateY(-3px)}.win:active{transform:scale(.975)}
   .genis #start{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:1fr auto auto 1fr;width:min(100%,calc(var(--u)*900));column-gap:calc(var(--u)*36)}
+  .dil{position:absolute;right:calc(var(--u)*16);top:calc(var(--u)*var(--t));display:flex;align-items:center;height:44px;font:800 17px/1 var(--got)}
+  .dil span{display:grid;place-items:center;width:36px;height:30px;padding-bottom:2px;background:var(--plum);color:#b9a6d6;border:2px solid var(--lead)}.dil span:first-child{border-right:0;border-radius:10px 0 0 10px}.dil span:last-child{border-left:0;border-radius:0 10px 10px 0}
+  [data-dil=tr] .dil span:first-child,[data-dil=en] .dil span:last-child{background:var(--gold);color:var(--ink)}
   .genis .ferman{grid-area:2/1}.genis .sor{grid-area:3/1}.genis .wins{grid-area:1/2/5/3}
   </style>
   <section id="start">
-    <div class="ferman"><h1>Ey Ahali</h1><p>Köyde bir koyun kayboldu. Suçlu belli, şafaktan önce yakalansın.</p></div>
-    <div class="sor"><h2>Suçlu hangisi?</h2>
+    <button class="dil"><span>TR</span><span>EN</span></button>
+    <div class="ferman"><h1 data-c>Ey Ahali</h1><p data-c>Köyde bir koyun kayboldu. Suçlu belli, şafaktan önce yakalansın.</p></div>
+    <div class="sor"><h2 data-c>Suçlu hangisi?</h2>
       <button class="ik sound" aria-label="Sesi kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3 9.5v5h3.6L12 19V5L6.6 9.5z"/><path class="w" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.4 6.4a8 8 0 0 1 0 11.2"/><path class="x" d="M16 9.6l5 5M21 9.6l-5 5"/></svg></button>
-      <button id="paylas" class="ik" hidden aria-label="Oyunu paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v7.5h14V12"/></svg></button>
+      <button id="paylas" class="ik" hidden data-ca aria-label="Oyunu paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v7.5h14V12"/></svg></button>
     </div>
     <div class="wins">
-      <button id="pickV" class="win"><canvas></canvas><strong>Vampir</strong><span>Yarasa yollar, can emer. Sarımsaktan korkar.</span><em id="enV"></em></button>
-      <button id="pickK" class="win"><canvas></canvas><strong>Kurt adam</strong><span>Pençe atar, yarası kapanır. Gümüşten korkar.</span><em id="enK"></em></button>
+      <button id="pickV" class="win"><canvas></canvas><strong data-c>Vampir</strong><span data-c>Yarasa yollar, can emer. Sarımsaktan korkar.</span><em id="enV"></em></button>
+      <button id="pickK" class="win"><canvas></canvas><strong data-c>Kurt adam</strong><span data-c>Pençe atar, yarası kapanır. Gümüşten korkar.</span><em id="enK"></em></button>
     </div>
   </section>
 
@@ -92,12 +98,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   <div id="hud" hidden>
     <div id="xp"><div id="xpBar"></div></div>
     <div class="bar">
-      <span>Seviye <b id="lvl">1</b></span><b id="clock">00:00</b>
-      <span><svg viewBox="0 0 20 20" aria-label="Püskürtülen köylü" fill="none" stroke="#f6ead0" stroke-width="2.2" stroke-linecap="round"><path d="M4 2v5q0 3 6 3t6-3V2M10 2v16"/></svg><b id="kills">0</b><button id="pauseBtn" aria-label="Oyunu duraklat"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="5" height="16" rx="1.5"/><rect x="12" y="2" width="5" height="16" rx="1.5"/></svg></button></span>
+      <span><span data-c>Seviye</span> <b id="lvl">1</b></span><b id="clock">00:00</b>
+      <span><svg viewBox="0 0 20 20" data-ca aria-label="Püskürtülen köylü" fill="none" stroke="#f6ead0" stroke-width="2.2" stroke-linecap="round"><path d="M4 2v5q0 3 6 3t6-3V2M10 2v16"/></svg><b id="kills">0</b><button id="pauseBtn" data-ca aria-label="Oyunu duraklat"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="2" width="5" height="16" rx="1.5"/><rect x="12" y="2" width="5" height="16" rx="1.5"/></svg></button></span>
     </div>
     <div id="yuva"></div>
   </div>
-  <p id="hint" hidden><span class="thumb">Parmağını sürükleyip koş, saldırılar kendiliğinden</span><span class="mouse">Ok tuşlarıyla koş, boşluk özel güç, saldırılar kendiliğinden</span></p>
+  <p id="hint" hidden><span class="thumb" data-c>Parmağını sürükleyip koş, saldırılar kendiliğinden</span><span class="mouse" data-c>Ok tuşlarıyla koş, boşluk özel güç, saldırılar kendiliğinden</span></p>
   <div id="toast" role="status"><div class="ferman"></div></div>
   <button id="skill" hidden aria-label="Özel güç"><svg viewBox="-42 -42 84 84" aria-hidden="true"><circle r="41" fill="#150d17"/><circle r="38.8" fill="none" stroke="#ffc24a" stroke-width="1.6"/><g id="gul"></g><circle id="orta" r="18.5" stroke="#150d17" stroke-width="2.5"/></svg><b id="skillAd">Uç!</b></button>
 
@@ -121,13 +127,13 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   </style>
   <section id="sec" class="perde" hidden><h2 id="secBas">Seviye 2</h2><div id="kartlar"></div></section>
   <section id="dur" class="perde" hidden>
-    <div class="ferman"><h2>Mola</h2><p>Ahali kapıda bekliyor.</p><div id="durYuva"></div></div>
-    <div class="row"><button id="go" class="key">Devam et</button><button id="quit" class="key iki">Bırak</button><button class="ik sound" aria-label="Sesi kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3 9.5v5h3.6L12 19V5L6.6 9.5z"/><path class="w" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.4 6.4a8 8 0 0 1 0 11.2"/><path class="x" d="M16 9.6l5 5M21 9.6l-5 5"/></svg></button></div>
+    <div class="ferman"><h2 data-c>Mola</h2><p data-c>Ahali kapıda bekliyor.</p><div id="durYuva"></div></div>
+    <div class="row"><button id="go" class="key" data-c>Devam et</button><button id="quit" class="key iki" data-c>Bırak</button><button class="ik sound" aria-label="Sesi kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3 9.5v5h3.6L12 19V5L6.6 9.5z"/><path class="w" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.4 6.4a8 8 0 0 1 0 11.2"/><path class="x" d="M16 9.6l5 5M21 9.6l-5 5"/></svg></button></div>
   </section>
   <section id="son" class="perde" hidden>
     <div class="ferman"><h2 id="sonBas">Yakalandın</h2><p id="sonYazi"></p>
-      <dl><div><dt>saat</dt><dd id="sonSaat">00:00</dd></div><div><dt>köylü</dt><dd id="sonKisi">0</dd></div><div><dt>seviye</dt><dd id="sonSev">1</dd></div></dl><div id="rekor" hidden>Yeni rekor</div></div>
-    <div class="row"><button id="again" class="key">Tekrar oyna</button><button id="other" class="key iki">Suçluyu değiştir</button></div>
+      <dl><div><dt data-c>saat</dt><dd id="sonSaat">00:00</dd></div><div><dt data-c>köylü</dt><dd id="sonKisi">0</dd></div><div><dt data-c>seviye</dt><dd id="sonSev">1</dd></div></dl><div id="rekor" hidden data-c>Yeni rekor</div></div>
+    <div class="row"><button id="again" class="key" data-c>Tekrar oyna</button><button id="other" class="key iki" data-c>Suçluyu değiştir</button></div>
   </section>
   <div id="probe"></div>
 </main>
@@ -160,8 +166,65 @@ const { min, max, abs, sin, cos, atan2, sqrt, exp, floor, ceil, round, hypot, ra
 const clamp = (v, a, b) => min(b, max(a, v)), rnd = (a, b) => a + random() * (b - a), pick = a => a[floor(random() * a.length)];
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const sayi = n => n.toLocaleString('tr-TR');
 const saat = t => { const d = floor(min(t, GECE) / GECE * 360); return String(floor(d / 60)).padStart(2, '0') + ':' + String(d % 60).padStart(2, '0'); };
+
+/* Ey Ahali'nin İngilizcesi. Soldaki Türkçe metin oyundakiyle harfi harfine aynı olmalı. */
+const EN = {
+  'Ey Ahali': 'Hear Ye', 'Oyun alanı: gece vakti vitray kırlarda kahramanın ve öfkeli köylüler': 'Play area: your hero and the angry villagers in stained glass fields at night',
+  'Köyde bir koyun kayboldu. Suçlu belli, şafaktan önce yakalansın.': 'A sheep has gone missing. The culprit is plain to see and shall be caught before dawn.',
+  'Suçlu hangisi?': 'Who did it?', 'Vampir': 'Vampire', 'Kurt adam': 'Werewolf', 'Yarasa yollar, can emer. Sarımsaktan korkar.': 'Sends out bats, drains life. Scared of garlic.', 'Pençe atar, yarası kapanır. Gümüşten korkar.': 'Slashes up close, heals fast. Scared of silver.',
+  'Sabahı gördü': 'Saw the sunrise', 'En iyi {0}': 'Best {0}', 'Sesi kapat': 'Turn sound off', 'Sesi aç': 'Turn sound on', 'Oyunu paylaş': 'Share the game',
+  'Seviye': 'Level', 'Seviye {0}': 'Level {0}', '{0}. seviye': 'Level {0}', 'Yeni': 'New', '{0} hediye': '{0} gifts', 'Püskürtülen köylü': 'Villagers driven off', 'Oyunu duraklat': 'Pause the game',
+  'Parmağını sürükleyip koş, saldırılar kendiliğinden': 'Drag to run. Your attacks go off on their own', 'Ok tuşlarıyla koş, boşluk özel güç, saldırılar kendiliğinden': 'Arrow keys to run, space for your special. Your attacks go off on their own',
+  'Özel güç': 'Special power', 'Uç!': 'Fly!', 'Ulu!': 'Howl!', '{0} hazır': '{0} Ready', '{0} doluyor': '{0} Charging',
+  'Mola': 'Truce', 'Ahali kapıda bekliyor.': 'The mob is waiting outside.', 'Devam et': 'Keep going', 'Bırak': 'Quit',
+  'Yakalandın': 'Caught!', 'Sabah oldu': 'Good morning', 'saat': 'time', 'köylü': 'villagers', 'seviye': 'level', 'Yeni rekor': 'New record', 'Tekrar oyna': 'Play again', 'Suçluyu değiştir': 'Change culprit',
+  'Ahali tarlaya gitti. Koyunu ağılına sen götürdün, teşekkür eden çıkmadı.': 'The mob went off to work the fields. You walked the sheep home yourself, and nobody said thanks.',
+  'Ahali tarlaya gitti. Kayıp koyun ahırda uyurken bulundu, özür dileyen çıkmadı.': 'The mob went off to work the fields. The missing sheep was asleep in the barn, and nobody said sorry.',
+  'Ahali seni köşeye sıkıştırdı. Şafağa {0} vardı.': 'The mob had you cornered. Dawn was {0} away.', '{0} saat': '{0} {0#hour#hours}', '{0} dakika': '{0} {0#minute#minutes}',
+  // köylülerin başları ve duyurular
+  'Tellal': 'Town Crier', 'Avcıbaşı': 'Head Hunter', 'Muhtar': 'Mayor', '{0} pes etti': 'The {0} gave up',
+  'Ey ahali! Suçlu orada': 'Hear ye! There’s the culprit', 'Meşaleler yakıldı': 'The torches are lit', 'Çevresini sarın': 'Surround the beast', 'Nineler süpürgeyi kaptı': 'The grannies grab their brooms', 'Sarımsaklar toplandı': 'The garlic is in', 'Tellal meydana çıktı': 'The Town Crier steps up', 'Avcılar gümüş döktürdü': 'The hunters cast silver bullets', 'Kapısını söken geldi': 'Some brought their own doors',
+  'Uzaktan bir meleme duyuldu': 'A bleat in the distance', 'Meşale alayı': 'A parade of torches', 'Avcıbaşı iz sürdü': 'The Head Hunter has your scent', 'Nineler geri döndü': 'The grannies are back', 'Bütün köy burada': 'The whole village is here', 'Muhtar bizzat geldi': 'The Mayor, in person', 'Horozlar uyanıyor': 'The roosters are stirring', 'Horoz öttü': 'Cock-a-doodle-doo', 'Muhtar imdat istedi': 'The Mayor calls for help', 'Koyun bulundu, ahali inanmadı': 'Sheep found. Nobody believes you',
+  // güçler
+  'Yarasa': 'Bats', 'En yakın köylülere iki yarasa yollar': 'Sends two bats at the nearest villagers', 'Üç yarasa birden uçar': 'Three bats fly at once', 'Yarasalar bir köylüyü delip geçer': 'Bats pass straight through one villager', 'Dört yarasa, daha sık ve sert': 'Four bats, harder and more often', 'Beş yarasalık sürü, iki kişiyi deler': 'A swarm of five, straight through two',
+  'Pelerin': 'Cape', 'Savrulur, çevrendekileri iter': 'Swirls and shoves back everyone near you', 'Daha geniş savrulur': 'Swirls wider', 'Daha sık ve sert vurur': 'Hits harder and more often', 'Menzili büyür': 'Reaches farther', 'Kasırga gibi döner': 'Spins like a whirlwind',
+  'Hipnoz': 'Hypnosis', 'Bakışın yakındakileri uyutur': 'Your gaze puts anyone nearby to sleep', 'Uyku daha geniş alana yayılır': 'Sleep spreads wider', 'Uyku uzar, uyuyan daha çok hasar alır': 'Longer naps, and nappers take more damage', 'Daha sık bakarsın': 'You gaze more often', 'Bütün meydanı uyutur': 'Puts the whole square to sleep',
+  'Pençe': 'Claws', 'Önündeki köylülere pençe atar': 'Slashes the villagers in front of you', 'Pençe uzar ve sertleşir': 'Longer and harder claws', 'Arkana da pençe atarsın': 'Slashes behind you too', 'Daha sık ve sert': 'Harder and more often', 'Dev pençe, çok hızlı': 'Giant claws, very fast',
+  'Sürü': 'Pack', 'Yanına bir kurt gelir': 'A wolf joins you', 'İkinci kurt katılır': 'A second wolf joins', 'Kurtlar daha sert ısırır': 'The wolves bite harder', 'Üçüncü kurt katılır': 'A third wolf joins', 'Dört kurtluk tam sürü': 'A full pack of four',
+  'Kemik': 'Bone', 'Kemik fırlatır, kemik geri döner': 'Throws a bone that comes right back', 'Kemik sertleşir': 'The bone hits harder', 'İki kemik birden': 'Two bones at once', 'Üç kemik birden': 'Three bones at once',
+  'Mezar taşı': 'Gravestone', 'Köylülerin tepesine taş düşer': 'Drops a gravestone on the villagers', 'İki taş düşer': 'Drops two stones', 'Üç taş, daha geniş etki': 'Three stones, wider impact', 'Dört taş, daha sert': 'Four stones, harder', 'Altı taşlık yağmur': 'A rain of six stones',
+  'Karga': 'Crows', 'Çevrende iki karga döner': 'Two crows circle around you', 'Üç karga döner': 'Three crows circle', 'Dört karga, daha geniş halka': 'Four crows, wider ring', 'Beş karga, daha sert gaga': 'Five crows, harder beaks', 'Yedi kargalık halka': 'A ring of seven crows',
+  'Cadı kazanı': 'Witch’s brew', 'Zehirli iksir atar, basan yavaşlar': 'Throws poison that slows whoever steps in', 'İksir daha geniş yayılır': 'The poison spreads wider', 'İki şişe birden': 'Two bottles at once', 'Daha uzun ve sert yakar': 'Burns longer and harder', 'Üç şişelik mor göl': 'A purple lake, three bottles deep',
+  'Dolunay': 'Full moon', 'Verdiğin hasar %12 artar': 'You deal 12% more damage', 'Çevik ayak': 'Quick feet', '%8 daha hızlı koşarsın': 'You run 8% faster', 'Kum saati': 'Hourglass', 'Bütün saldırıların %8 sıklaşır': 'All your attacks come 8% sooner', 'Yürek': 'Heart', 'Can sınırın 20 artar, 30 can dolar': 'Max health up by 20, heals 30', 'Kehribar': 'Amber', 'Boncukları %35 daha uzaktan çekersin': 'Pulls in beads from 35% farther away', 'Kalın post': 'Thick hide', 'Aldığın hasar %12 azalır': 'You take 12% less damage',
+  'But': 'Drumstick', 'Kan şişesi': 'Bottle of blood', '40 can doldurur': 'Restores 40 health',
+};
+
+/* ---------- Dil ----------
+   Yazılar Türkçe yazılır, İngilizceleri EN sözlüğünde durur. cev('Oyna') seçili dildekini verir.
+   Yazıdaki {0} yerine sıradaki değer gelir. {0#day#days} değer 1 ise ilkini, değilse ikincisini yazar. */
+let DIL = 'tr';
+const cev = (s, ...a) => {
+  if (Array.isArray(s)) return s.map(q => cev(q, ...a));
+  const c = DIL === 'en' && s ? EN[s] ?? s : s;
+  return a.length ? c.replace(/\{(\d)(?:#([^#}]*)#([^}]*))?\}/g, (_, i, x, y) => x === undefined ? a[i] : +a[i] === 1 ? x : y) : c;
+};
+const sayi = n => n.toLocaleString(DIL === 'en' ? 'en-US' : 'tr-TR');
+/* Açılış dili: adresteki ?lang=en, yoksa son seçilen, yoksa eski kaydı olana Türkçe, yoksa telefonun dili */
+function dilSec() {
+  const ad = new URLSearchParams(location.search).get('lang'); let k = null, eski = false;
+  try { k = localStorage.getItem('oyun.dil'); eski = Object.keys(localStorage).some(a => /^(ustkomsu|eyahali|kanim|karman)\./.test(a)); } catch { /* kayıt kapalı */ }
+  const d = [ad, k].find(v => v === 'tr' || v === 'en') || (eski || (navigator.languages || [navigator.language]).some(l => /^tr\b/i.test(l)) ? 'tr' : 'en');
+  dilYaz(d); if (ad) try { const u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(null, '', u); } catch { /* adres değişmezse de olur */ }
+}
+const BASLIK_TR = document.title;
+function dilYaz(d) {
+  DIL = d; try { localStorage.setItem('oyun.dil', d); } catch { /* kayıt kapalı */ }
+  const h = document.documentElement; h.lang = h.dataset.dil = d; document.title = cev(BASLIK_TR);
+  for (const e of document.querySelectorAll('[data-c]')) { e.dataset.c ||= e.textContent; e.textContent = cev(e.dataset.c); }
+  for (const e of document.querySelectorAll('[data-ca]')) { e.dataset.ca ||= e.getAttribute('aria-label'); e.setAttribute('aria-label', cev(e.dataset.ca)); }
+  for (const b of document.querySelectorAll('.dil')) b.setAttribute('aria-label', d === 'en' ? 'Türkçeye geç' : 'Switch to English');
+}
 
 /* ---------- 2. Cam çizimleri ----------
    Her karakter vitray gibi parçalardan kurulur: [renk, SVG yolu, seçenekler].
@@ -673,7 +736,7 @@ function patron(type) { const e = dogur(type); e.cd = 3; e.cd2 = 5; SES.can(); s
 
 function yonet(dt) {
   G.T += dt;
-  while (OLAY[G.olay] && G.T >= OLAY[G.olay][0]) { const [, text, fn] = OLAY[G.olay++]; duyur(text); fn?.(); }
+  while (OLAY[G.olay] && G.T >= OLAY[G.olay][0]) { const [, text, fn] = OLAY[G.olay++]; duyur(cev(text)); fn?.(); }
   const m = G.T / 60, hiz = .95 + .52 * m + .05 * m * m, sinir = min(200, 38 + m * 27), patronVar = halk.some(e => e.boss);
   const az = min(125, 8 + m * 15);       // meydan boşalırsa takviye hızlanır
   G.spawn -= dt * hiz * (patronVar ? .7 : 1) * (halk.length < az ? 2.1 : 1);
@@ -682,7 +745,7 @@ function yonet(dt) {
     let w = KARISIM[0][1]; for (const [t, k] of KARISIM) if (G.T >= t) w = k;
     let r = random(); for (const k in w) if ((r -= w[k]) <= 0) { dogur(EN_COK[k] && halk.filter(e => e.type === k).length >= EN_COK[k] ? 'dirgenli' : k); break; }
   }
-  if (G.T >= GECE && !G.safak) { G.safak = .001; SES.safak(); tehlike = []; duyur('Horoz öttü'); }
+  if (G.T >= GECE && !G.safak) { G.safak = .001; SES.safak(); tehlike = []; duyur(cev('Horoz öttü')); }
   if (G.safak) { G.safak += dt; if (halk.length && random() < dt * 40) kir(pick(halk), true); if (G.safak > 3.2) return bitir(true); }
 }
 
@@ -703,7 +766,7 @@ function kir(e, sabah) {
   if (sabah) return;
   const k = KAHRAMAN[G.who]; if (k.emme) P.hp = min(P.hpMax, P.hp + k.emme * (b.xp > 1 ? 2 : 1));
   if (e.boss) {
-    sars(12); SES.tas(); SES.sandik(); esya.push({ k: 'sandik', x: e.x, y: e.y, t: 0 }); for (let i = 0; i < 14; i++) boncukAt(e.x + rnd(-46, 46), e.y + rnd(-36, 36), 3); yakin(e.x, e.y, 170, q => { if (q !== e && !q.boss) kir(q); }); duyur(b.ad + ' pes etti');
+    sars(12); SES.tas(); SES.sandik(); esya.push({ k: 'sandik', x: e.x, y: e.y, t: 0 }); for (let i = 0; i < 14; i++) boncukAt(e.x + rnd(-46, 46), e.y + rnd(-36, 36), 3); yakin(e.x, e.y, 170, q => { if (q !== e && !q.boss) kir(q); }); duyur(cev('{0} pes etti', cev(b.ad)));
   } else { boncukAt(e.x, e.y, b.xp); const z = random(); if (z < .007 && esya.length < 6) esya.push({ k: 'but', x: e.x + 8, y: e.y, t: 0 }); else if (z < .0145 && !esya.some(i => i.k === 'miknatis')) esya.push({ k: 'miknatis', x: e.x, y: e.y, t: 0 }); }
 }
 function boncukAt(x, y, v) {
@@ -826,7 +889,7 @@ function patronHareket(e, dt, d, ux, uy, v) {
   if (e.nisan > 0) { e.nisan -= dt; if (e.nisan <= 0) { e.hucum = .72; SES.savur(); sars(4); } return 0; }
   e.cd2 -= dt; if (e.cd2 <= 0) { e.cd2 = 6; for (let i = 0; i < 4; i++) tehlike.push({ k: 'bomba', x0: e.x, y0: e.y - 70, x: P.x + rnd(-90, 90), y: P.y + rnd(-80, 80), t: -i * .12, son: .9 }); }
   if (e.cd <= 0) { e.cd = 4.2; e.nisan = .85; e.na = atan2(P.y - e.y, P.x - e.x); return 0; }
-  if (!e.cagir && e.can < e.canMax * .5) { e.cagir = 1; duyur('Muhtar imdat istedi'); cember(12, 'dirgenli'); }
+  if (!e.cagir && e.can < e.canMax * .5) { e.cagir = 1; duyur(cev('Muhtar imdat istedi')); cember(12, 'dirgenli'); }
   return v;
 }
 
@@ -851,7 +914,7 @@ function topla(dt) {
   while (G.xp >= G.need) { G.xp -= G.need; G.lvl++; G.need = 5 + floor(G.lvl * 3.2 + G.lvl * G.lvl * .19); G.picks++; }
   if (kuzu) {
     kuzu.t += dt; const dx = P.x - kuzu.x, dy = P.y - kuzu.y, d = hypot(dx, dy) || 1;
-    if (!kuzu.dost) { if (d < 34) { kuzu.dost = true; G.koyun = true; P.hp = P.hpMax; G.picks++; SES.mee(); duyur('Koyun bulundu, ahali inanmadı'); kirik(kuzu.x, kuzu.y, ['#fff6e6', '#ffc24a'], 14, 120); } else { kuzu.vx = cos(kuzu.t * .7) * 22; kuzu.vy = sin(kuzu.t * .9) * 16; if (d > 420) { kuzu.x += dx / d * 60 * dt; kuzu.y += dy / d * 60 * dt; } } }
+    if (!kuzu.dost) { if (d < 34) { kuzu.dost = true; G.koyun = true; P.hp = P.hpMax; G.picks++; SES.mee(); duyur(cev('Koyun bulundu, ahali inanmadı')); kirik(kuzu.x, kuzu.y, ['#fff6e6', '#ffc24a'], 14, 120); } else { kuzu.vx = cos(kuzu.t * .7) * 22; kuzu.vy = sin(kuzu.t * .9) * 16; if (d > 420) { kuzu.x += dx / d * 60 * dt; kuzu.y += dy / d * 60 * dt; } } }
     else { const v = d > 46 ? min(150, (d - 40) * 3) : 0; kuzu.vx = dx / d * v; kuzu.vy = dy / d * v; }
     kuzu.x += kuzu.vx * dt; kuzu.y += kuzu.vy * dt; if (abs(kuzu.vx) > 4) kuzu.yon = kuzu.vx > 0 ? 1 : -1;
   }
@@ -966,7 +1029,7 @@ function cizHalk(e) {
   put(SP.golge, e.x, e.y, 0, e.boy * (e.r > 12 ? 1.15 : 1)); const q = min(1, e.yas * 4 + .05); put(set[i], e.x, e.y - zip, sal, e.yon * q, q);
   if (e.type === 'mesaleli' && !(e.bos > 0)) { const x = e.x + e.yon * 14.8, y = e.y - 34 - zip; put(SP.isik, x, y, 0, .72); put(SP.alev[floor(G.t * 10 + e.f) % 3], x, y, 0, .78); }
   if (e.uyku > 0) { taban(); g.font = '800 13px "Grenze Gotisch"'; g.fillStyle = '#e2b8ff'; g.strokeStyle = LEAD; g.lineWidth = 3; const y = e.y - 46 * e.boy - (G.t * 12 + e.x) % 10; g.strokeText('z', e.x + 8, y); g.fillText('z', e.x + 8, y); }
-  if (e.boss) { taban(); const w = 64, y = e.y - 78 * e.boy * .84 - 6; g.fillStyle = LEAD; g.fillRect(e.x - w / 2 - 2, y - 2, w + 4, 9); g.fillStyle = '#5a1a2c'; g.fillRect(e.x - w / 2, y, w, 5); g.fillStyle = RUBY; g.fillRect(e.x - w / 2, y, w * max(0, e.can / e.canMax), 5); g.font = '800 15px "Grenze Gotisch"'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = LEAD; g.strokeText(HALK[e.type].ad, e.x, y - 6); g.fillStyle = GOLD; g.fillText(HALK[e.type].ad, e.x, y - 6); }
+  if (e.boss) { taban(); const w = 64, y = e.y - 78 * e.boy * .84 - 6; g.fillStyle = LEAD; g.fillRect(e.x - w / 2 - 2, y - 2, w + 4, 9); g.fillStyle = '#5a1a2c'; g.fillRect(e.x - w / 2, y, w, 5); g.fillStyle = RUBY; g.fillRect(e.x - w / 2, y, w * max(0, e.can / e.canMax), 5); g.font = '800 15px "Grenze Gotisch"'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = LEAD; const ad = cev(HALK[e.type].ad); g.strokeText(ad, e.x, y - 6); g.fillStyle = GOLD; g.fillText(ad, e.x, y - 6); }
 }
 function cizOyuncu() {
   if (P.uc > 0) { put(SP.golge, P.x, P.y, 0, 1.8); for (let i = 0; i < 15; i++) { const a = G.t * 5 * (i & 1 ? 1 : -1) + i * 1.3, r = 8 + (i % 5) * 7; put(SP.yarasa[floor(G.t * 14 + i) & 1], P.x + cos(a) * r, P.y - 24 + sin(a * 1.3) * r * .75, 0, 1.2 + (i % 3) * .18); } return; }
@@ -1051,21 +1114,21 @@ addEventListener('keyup', e => { if (KEY[e.key]) keys[KEY[e.key]] = false; });
 function goster(id) { for (const s of ['start', 'sec', 'dur', 'son']) $(s).hidden = s !== id; }
 function birak() { joy.id = null; joy.dx = joy.dy = 0; for (const k in keys) keys[k] = false; }
 let shown = {}; const set = (k, v, fn) => { if (shown[k] !== v) { shown[k] = v; fn(v); } };
-function hud(on) { $('hud').hidden = $('skill').hidden = !on; $('hint').hidden = !on || !!store.get('ipucu'); if (on) { shown = {}; $('skillAd').textContent = KAHRAMAN[G.who].tus; $('skill').dataset.who = G.who; yuvalar(); syncHud(); } }
+function hud(on) { $('hud').hidden = $('skill').hidden = !on; $('hint').hidden = !on || !!store.get('ipucu'); if (on) { shown = {}; $('skillAd').textContent = cev(KAHRAMAN[G.who].tus); $('skill').dataset.who = G.who; yuvalar(); syncHud(); } }
 function syncHud() {
   set('xp', round(G.xp / G.need * 200), v => $('xpBar').style.transform = `scaleX(${v / 200})`); set('lvl', G.lvl, v => $('lvl').textContent = v); set('clock', saat(G.T), v => $('clock').textContent = v); set('kills', G.kills, v => $('kills').textContent = sayi(v));
-  const b = KAHRAMAN[G.who].bekle * siklik(); set('skill', P.bekle <= 0 ? 8 : floor((1 - P.bekle / b) * 8), v => { [...$('gul').querySelectorAll('.y')].forEach((p, i) => p.classList.toggle('on', i < v)); $('skill').classList.toggle('full', v >= 8); $('skill').setAttribute('aria-label', KAHRAMAN[G.who].tus + (v >= 8 ? ' hazır' : ' doluyor')); });
+  const b = KAHRAMAN[G.who].bekle * siklik(); set('skill', P.bekle <= 0 ? 8 : floor((1 - P.bekle / b) * 8), v => { [...$('gul').querySelectorAll('.y')].forEach((p, i) => p.classList.toggle('on', i < v)); $('skill').classList.toggle('full', v >= 8); $('skill').setAttribute('aria-label', cev(v >= 8 ? '{0} hazır' : '{0} doluyor', cev(KAHRAMAN[G.who].tus))); });
 }
 const simgeler = {};
 function simgeTuval(k, w, h) { const key = k + w + V.dpr; if (!simgeler[key]) { const c = document.createElement('canvas'), q = max(2, V.dpr) * max(1, V.u); c.width = w * q; c.height = h * q; const x = c.getContext('2d'); x.scale(w * q / 60, h * q / 80); simge(x, 60, 80, k); simgeler[key] = c; } const c = simgeler[key], d = document.createElement('canvas'); d.width = c.width; d.height = c.height; d.getContext('2d').drawImage(c, 0, 0); return d; }
 function yuvalar() { const y = $('yuva'); y.textContent = ''; for (const k of Object.keys(G.guc).sort((a, b) => (GUC[b].silah || 0) - (GUC[a].silah || 0))) { const i = document.createElement('i'); i.append(simgeTuval(k, 24, 32)); const b = document.createElement('b'); b.textContent = L(k); i.append(b); y.append(i); } }
 
 function secim() {
-  G.mode = 'sec'; birak(); SES.seviye(); titre(30); $('secBas').textContent = G.picks > 1 ? `${G.picks} hediye` : `Seviye ${G.lvl}`;
+  G.mode = 'sec'; birak(); SES.seviye(); titre(30); $('secBas').textContent = G.picks > 1 ? cev('{0} hediye', G.picks) : cev('Seviye {0}', G.lvl);
   const k = $('kartlar'); k.textContent = '';
   for (const s of secenekler()) {
     const q = GUC[s], l = L(s), b = document.createElement('button'); b.className = 'kart'; b.append(simgeTuval(s, 60, 80));
-    const d = document.createElement('div'), h = document.createElement('strong'), p = document.createElement('span'), n = document.createElement('em'); h.textContent = q.ad; p.textContent = q.m[min(l, q.m.length - 1)]; n.textContent = s === 'can' || s === 'kan' ? '' : l ? `${l + 1}. seviye` : 'Yeni'; n.className = l ? '' : 'yeni'; h.append(n); d.append(h, p);
+    const d = document.createElement('div'), h = document.createElement('strong'), p = document.createElement('span'), n = document.createElement('em'); h.textContent = cev(q.ad); p.textContent = cev(q.m[min(l, q.m.length - 1)]); n.textContent = s === 'can' || s === 'kan' ? '' : l ? cev('{0}. seviye', l + 1) : cev('Yeni'); n.className = l ? '' : 'yeni'; h.append(n); d.append(h, p);
     if (s !== 'can' && s !== 'kan') { const r = document.createElement('small'); for (let i = 0; i < (q.silah ? 5 : q.son || 5); i++) { const o = document.createElement('i'); if (i <= l) o.className = i < l ? 'var' : 'simdi'; r.append(o); } d.append(r); }
     b.append(d); dokun(b, () => { if (G.mode !== 'sec' || performance.now() - acildi < 220) return; al(s); yuvalar(); SES.sandik(); if (G.picks > 0) return secim(); goster(null); G.mode = 'play'; syncHud(); last = performance.now(); }); k.append(b);
   }
@@ -1079,23 +1142,24 @@ function dokun(b, fn) {
   b.addEventListener('pointerup', e => { const r = b.getBoundingClientRect(); if (e.pointerId === id && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) yap(); id = null; });
   b.addEventListener('click', yap);
 }
-function dur() { if (G.mode !== 'play') return; G.mode = 'dur'; birak(); const y = $('durYuva'); y.textContent = ''; for (const k in G.guc) { const i = document.createElement('i'); i.append(simgeTuval(k, 45, 60)); const b = document.createElement('b'); b.textContent = GUC[k].ad + ' ' + L(k); i.append(b); y.append(i); } goster('dur'); }
+function dur() { if (G.mode !== 'play') return; G.mode = 'dur'; birak(); const y = $('durYuva'); y.textContent = ''; for (const k in G.guc) { const i = document.createElement('i'); i.append(simgeTuval(k, 45, 60)); const b = document.createElement('b'); b.textContent = cev(GUC[k].ad) + ' ' + L(k); i.append(b); y.append(i); } goster('dur'); }
 function devam() { if (G.mode !== 'dur') return; wake(); goster(null); G.mode = 'play'; last = performance.now(); }
 function bitir(kazandi) {
   G.mode = 'son'; birak(); hud(false); $('toast').classList.remove('on'); const eski = store.get('en.' + G.who) || { T: 0, kills: 0 }, rekor = G.T > eski.T + .5 || (G.T >= GECE && G.kills > eski.kills); if (rekor) store.set('en.' + G.who, { T: min(G.T, GECE), kills: G.kills });
-  $('sonBas').textContent = kazandi ? 'Sabah oldu' : 'Yakalandın';
-  $('sonYazi').textContent = kazandi ? (G.koyun ? 'Ahali tarlaya gitti. Koyunu ağılına sen götürdün, teşekkür eden çıkmadı.' : 'Ahali tarlaya gitti. Kayıp koyun ahırda uyurken bulundu, özür dileyen çıkmadı.') : `Ahali seni köşeye sıkıştırdı. Şafağa ${kalan()} vardı.`;
+  $('sonBas').textContent = cev(kazandi ? 'Sabah oldu' : 'Yakalandın');
+  $('sonYazi').textContent = kazandi ? cev(G.koyun ? 'Ahali tarlaya gitti. Koyunu ağılına sen götürdün, teşekkür eden çıkmadı.' : 'Ahali tarlaya gitti. Kayıp koyun ahırda uyurken bulundu, özür dileyen çıkmadı.') : cev('Ahali seni köşeye sıkıştırdı. Şafağa {0} vardı.', kalan());
   $('sonSaat').textContent = kazandi ? '06:00' : saat(G.T); $('sonKisi').textContent = sayi(G.kills); $('sonSev').textContent = G.lvl; $('rekor').hidden = !(rekor && eski.T); goster('son');
 }
-const kalan = () => { const d = 360 - floor(G.T / GECE * 360); return (d >= 60 ? floor(d / 60) + ' saat ' : '') + (d % 60 ? d % 60 + ' dakika' : ''); };
+const kalan = () => { const d = 360 - floor(G.T / GECE * 360); return [d >= 60 && cev('{0} saat', floor(d / 60)), d % 60 && cev('{0} dakika', d % 60)].filter(Boolean).join(' '); };
 function duyur(text) { const t = $('toast'); t.firstElementChild.textContent = text; t.classList.remove('on'); void t.offsetWidth; t.classList.add('on'); }
 function ses() { snd.on = !snd.on; store.set('ses', snd.on); if (snd.on) { wake(); SES.sandik(); } sesCiz(); }
-function sesCiz() { for (const b of document.querySelectorAll('.sound')) { b.classList.toggle('off', !snd.on); b.setAttribute('aria-label', snd.on ? 'Sesi kapat' : 'Sesi aç'); } }
+function sesCiz() { for (const b of document.querySelectorAll('.sound')) { b.classList.toggle('off', !snd.on); b.setAttribute('aria-label', cev(snd.on ? 'Sesi kapat' : 'Sesi aç')); } }
 function acilis() { G.mode = 'start'; hud(false); $('toast').classList.remove('on'); goster('start'); enler(); pencereler(); SP.duvar = null; }
-function enler() { for (const [id, k] of [['enV', 'vampir'], ['enK', 'kurt']]) { const e = store.get('en.' + k); $(id).textContent = e ? (e.T >= GECE ? 'Sabahı gördü' : 'En iyi ' + saat(e.T)) : ''; } }
+function enler() { for (const [id, k] of [['enV', 'vampir'], ['enK', 'kurt']]) { const e = store.get('en.' + k); $(id).textContent = e ? (e.T >= GECE ? cev('Sabahı gördü') : cev('En iyi {0}', saat(e.T))) : ''; } }
 
 $('pickV').onclick = () => yeniOyun('vampir'); $('pickK').onclick = () => yeniOyun('kurt'); $('go').onclick = devam; $('quit').onclick = acilis; $('again').onclick = () => yeniOyun(G.who); $('other').onclick = acilis; $('pauseBtn').onclick = dur;
 $('skill').onclick = e => { ozel(); e.currentTarget.blur(); }; for (const b of document.querySelectorAll('.sound')) b.onclick = ses;
+$('start').querySelector('.dil').onclick = () => { dilYaz(DIL === 'tr' ? 'en' : 'tr'); sesCiz(); enler(); pencereler(); SP.duvar = null; };
 document.addEventListener('visibilitychange', () => { if (document.hidden) dur(); }); if (matchMedia('(pointer: fine)').matches) addEventListener('blur', dur);
 
 function fit() {
@@ -1127,12 +1191,16 @@ function boot(saved) {
 }
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ['play', 'dur', 'sec'].includes(G.mode) ? { who: G.who, T: G.T, kills: G.kills, lvl: G.lvl, xp: G.xp, need: G.need, picks: 0, guc: G.guc, koyun: G.koyun } : {});
+dilSec();
 const basla = d => Promise.all(['800 20px "Grenze Gotisch"', '500 16px Grenze'].map(f => document.fonts.load(f, 'Şş12'))).catch(() => {}).then(() => boot(d));
 hot?.ready ? hot.ready(basla) : basla(hot?.data);
 </script>
 <script>
 /* Telefonun kendi paylaşma menüsü varsa düğmeyi göster */
 if (navigator.share) { const b = document.getElementById('paylas'); b.hidden = false; b.addEventListener('click', () => navigator.share({ title: document.title, url: location.href }).catch(() => {})); }
+/* Ana ekrana eklenince simgenin altında seçili dildeki ad yazsın */
+const adYaz = () => { const en = document.documentElement.dataset.dil === 'en'; document.querySelector('link[rel=manifest]').href = en ? 'manifest.en.webmanifest' : 'manifest.webmanifest'; document.querySelector('meta[name=apple-mobile-web-app-title]').content = en ? 'Hear Ye' : 'Ey Ahali'; };
+new MutationObserver(adYaz).observe(document.documentElement, { attributes: true, attributeFilter: ['data-dil'] }); adYaz();
 </script>
 <!-- Yazı tipleri: Grenze Gotisch ve Grenze, yalnızca gereken harfler gömülü -->
 <style>

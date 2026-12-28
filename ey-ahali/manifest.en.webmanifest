@@ -1,0 +1,30 @@
+{
+ "name": "Hear Ye",
+ "short_name": "Hear Ye",
+ "description": "Be a vampire or a werewolf and hold out until dawn against villagers with pitchforks, torches and garlic.",
+ "lang": "en",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#352c4a",
+ "theme_color": "#150d17",
+ "icons": [
+  {
+   "src": "ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
