@@ -8,7 +8,7 @@ Telefonda tek parmakla oynanan dört tarayıcı oyunu. Kurulum yok, her oyun tek
 
 **Üst Komşu** Kulaklıklı bir kedi gece provası yapıyor, üst gezegenin sakinleri terlikleriyle kat kat aşağı iniyor. Basılı tutup sürükle, kedi nota ateşlesin.
 
-**Ey Ahali** Köyde bir koyun kayboldu ve suçlu sensin. Vampir ya da kurt adam ol, dirgenli, meşaleli, sarımsaklı köylülere karşı şafağa kadar dayan. İki gece var: kır gecesi ve kar gecesi. Karda göller donar, köylüler buzda düşer, Noel Baba ile Loopo paket bırakır, sonunda muhtarın kardan adamı yürür.
+**Ey Ahali** Köyde bir koyun kayboldu ve suçlu sensin. Vampir ya da kurt adam ol, dirgenli, meşaleli, sarımsaklı köylülere karşı şafağa kadar dayan. Üç gece var: kır gecesi, kar gecesi ve lanetli bataklık. Karda göller donar, köylüler buzda düşer, Noel Baba ile Loopo paket bırakır, sonunda muhtarın kardan adamı yürür. Sabahı görünce avcı, bir geceyi özel gücünü hiç kullanmadan bitirince veba doktoru açılır. Üç ayrı karakterle sabahı görünce bataklık açılır: kurbağalar, sivrisinekler, uyanan sarmaşıklar ve sonunda muhtarı yutan timsah. Nilüferlerin üstünde ödül vardır. Gece sonunda kazandığın altınla istediğin gücün karşına çıkma şansını artırırsın.
 
 Bilgisayarda ok tuşları ve boşluk tuşu çalışır. Üst Komşu ve Ey Ahali'nin zorluk ayarları kodlarının en başında, Kanım Kaynadı'nınki `ZOR` satırında durur.
 
@@ -28,7 +28,7 @@ Four one-thumb browser games for your phone. Nothing to install, each game is a 
 
 **Upstairs Neighbors** A cat in headphones is rehearsing at night, and the residents of the planet upstairs are coming down floor by floor in their slippers. Hold and drag, and the cat fires notes.
 
-**Hear Ye** A sheep has gone missing and you are the culprit. Be a vampire or a werewolf and hold out until dawn against villagers with pitchforks, torches and garlic. There are two nights to choose from. On the snow night the ponds freeze, villagers slip on the ice, Santa and Loopo drop parcels, and in the end the Mayor's snowman starts walking.
+**Hear Ye** A sheep has gone missing and you are the culprit. Be a vampire or a werewolf and hold out until dawn against villagers with pitchforks, torches and garlic. There are three nights: the field, the snow and the cursed swamp. On the snow night the ponds freeze, villagers slip on the ice, Santa and Loopo drop parcels, and in the end the Mayor's snowman starts walking. Survive a night to unlock the hunter, and finish one without your special power to unlock the plague doctor. See the morning with three different characters and the swamp opens: frogs, mosquitoes, vines that wake up, and in the end a crocodile that has eaten the mayor. Rewards sit on the water lilies. Coins you earn make the powers you like turn up more often.
 
 On a computer the arrow keys and the space bar work. The games open in your phone's language, and the TR / EN button switches between Turkish and English.
 
