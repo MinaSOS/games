@@ -1102,7 +1102,7 @@ function basla(h) {
   snd.on = store.get('ses') !== false; sesCiz(); const k = h?.D?.ad ? h.D : store.get('kayit'); if (k?.v === 1 && GOVDE[k.m?.g] && KAFA[k.m?.k] && UZUV[k.m?.u] && k.ad) D = { ...bosKayit(), ...k }; hudKur(); G.sonDok = 0; fit(); new ResizeObserver(fit).observe(sahne);
   if (D.ad) { const s = zamanIslet(); sayfaKur(); G.mod = 'ev'; selamla(s); yerles(1); } else karisAc(); requestAnimationFrame(dongu);
 }
-dilSec();
+dilSec(); document.querySelector('#karis .zar').setAttribute('aria-label', cev('Rastgele ad'));
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ D }));
 const acil = d => yaziHazir().then(() => basla(d));
 hot?.ready ? hot.ready(acil) : acil(hot?.data);
