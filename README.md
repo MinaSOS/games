@@ -10,7 +10,7 @@ Telefonda tek parmakla oynanan dört tarayıcı oyunu ve iki kişilik yeni bir s
 
 **Ey Ahali** Köyde bir koyun kayboldu ve suçlu sensin. Vampir ya da kurt adam ol, dirgenli, meşaleli, sarımsaklı köylülere karşı şafağa kadar dayan. Üç gece var: kır gecesi, kar gecesi ve lanetli bataklık. Karda göller donar, köylüler buzda düşer, Noel Baba ile Loopo paket bırakır, sonunda muhtarın kardan adamı yürür. Sabahı görünce avcı, bir geceyi özel gücünü hiç kullanmadan bitirince veba doktoru açılır. Üç ayrı karakterle sabahı görünce bataklık açılır: kurbağalar, sivrisinekler, uyanan sarmaşıklar ve sonunda muhtarı yutan timsah. Nilüferlerin üstünde ödül vardır. Gece sonunda kazandığın altınla istediğin gücün karşına çıkma şansını artırırsın. Ayarlar'da çapraz yönlü tuş takımı ve solak düzeni var, özel güç de oradan kapanır. Yarım kalan gece kaldığı yerden sürer.
 
-**Devran Döndü** (deneme sürümü) İki mağara, iki ordu, bir yanardağ. Altınla sopalı, sapancı ve dino binicisi çağır, mağaranın üstüne mancınık kur, yanardağın nereye düşeceğini parmağınla seç. Bilgisayara karşı ya da oda koduyla arkadaşına karşı oynanır, hesap gerekmez. Şimdilik yalnız Taş Devri var ve yalnız Türkçe.
+**Devran Döndü** (deneme sürümü) İki mağara, iki ordu, bir yanardağ. Altınla asker çağır, üssünün üstüne silah kur, özel gücünün nereye düşeceğini parmağınla seç, altın biriktirip çağ atla. Bilgisayara karşı ya da oda koduyla arkadaşına karşı oynanır, hesap gerekmez. Şimdilik Taş Devri ve Firavunlar var, yalnız Türkçe.
 
 Bilgisayarda ok tuşları ve boşluk tuşu çalışır.
 
@@ -34,7 +34,7 @@ Four one-thumb browser games for your phone and a new two-player battle. Nothing
 
 **Hear Ye** A sheep has gone missing and you are the culprit. Be a vampire or a werewolf and hold out until dawn against villagers with pitchforks, torches and garlic. There are three nights: the field, the snow and the cursed swamp. On the snow night the ponds freeze, villagers slip on the ice, Santa and Loopo drop parcels, and in the end the Mayor's snowman starts walking. Survive a night to unlock the hunter, and finish one without your special power to unlock the plague doctor. See the morning with three different characters and the swamp opens: frogs, mosquitoes, vines that wake up, and in the end a crocodile that has eaten the mayor. Rewards sit on the water lilies. Coins you earn make the powers you like turn up more often. Settings has an eight-way D-pad, a left-handed layout and a switch for the special power. An unfinished night picks up where you left it.
 
-**Devran Döndü** (early version) Two caves, two armies, one volcano. Spend your gold on club swingers, slingers and dino riders, put catapults on top of your cave and point at the spot where the volcano should land. Play against the computer or a friend with a room code, no account needed. Only the Stone Age is in for now, and only in Turkish.
+**Devran Döndü** (early version) Two caves, two armies, one volcano. Spend your gold on soldiers, put a weapon on top of your base, point at the spot where your special power should land, and save up to advance to the next age. Play against the computer or a friend with a room code, no account needed. The Stone Age and the Pharaohs are in for now, only in Turkish.
 
 On a computer the arrow keys and the space bar work. The first four games open in your phone's language, and the TR / EN button switches between Turkish and English.
 
