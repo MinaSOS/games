@@ -1,6 +1,6 @@
-# Karman Çorman, Kanım Kaynadı, Ey Ahali ve Üst Komşu
+# Karman Çorman, Kanım Kaynadı, Ey Ahali, Üst Komşu ve Devran Döndü
 
-Telefonda tek parmakla oynanan dört tarayıcı oyunu. Kurulum yok, her oyun tek bir HTML dosyası.
+Telefonda tek parmakla oynanan dört tarayıcı oyunu ve iki kişilik yeni bir savaş. Kurulum yok, her oyun tek bir HTML dosyası.
 
 **Karman Çorman** On iki malzemeden üçünü seç, melez bir canavar çıksın. Adını koy, besle, yıka, giydir, uyut, üç küçük oyun oynat. Her gün bir kart, bir bilgi ve bir paket gelir, kararsız kalınca iki seçeneği yutup birini geri verir, yüzünden çıkartma yaparsın. Boşluktan korktuğu için sayfayı birlikte doldurursunuz. Üst üste geldiğin günleri şef Loop salatalıkla sayar.
 
@@ -10,19 +10,21 @@ Telefonda tek parmakla oynanan dört tarayıcı oyunu. Kurulum yok, her oyun tek
 
 **Ey Ahali** Köyde bir koyun kayboldu ve suçlu sensin. Vampir ya da kurt adam ol, dirgenli, meşaleli, sarımsaklı köylülere karşı şafağa kadar dayan. Üç gece var: kır gecesi, kar gecesi ve lanetli bataklık. Karda göller donar, köylüler buzda düşer, Noel Baba ile Loopo paket bırakır, sonunda muhtarın kardan adamı yürür. Sabahı görünce avcı, bir geceyi özel gücünü hiç kullanmadan bitirince veba doktoru açılır. Üç ayrı karakterle sabahı görünce bataklık açılır: kurbağalar, sivrisinekler, uyanan sarmaşıklar ve sonunda muhtarı yutan timsah. Nilüferlerin üstünde ödül vardır. Gece sonunda kazandığın altınla istediğin gücün karşına çıkma şansını artırırsın. Ayarlar'da çapraz yönlü tuş takımı ve solak düzeni var, özel güç de oradan kapanır. Yarım kalan gece kaldığı yerden sürer.
 
+**Devran Döndü** (deneme sürümü) İki mağara, iki ordu, bir yanardağ. Altınla sopalı, sapancı ve dino binicisi çağır, mağaranın üstüne mancınık kur, yanardağın nereye düşeceğini parmağınla seç. Bilgisayara karşı ya da oda koduyla arkadaşına karşı oynanır, hesap gerekmez. Şimdilik yalnız Taş Devri var ve yalnız Türkçe.
+
 Bilgisayarda ok tuşları ve boşluk tuşu çalışır.
 
-Oyunlar Türkçe ve İngilizce. Telefonun diline göre açılır, TR / EN düğmesiyle değişir.
+İlk dört oyun Türkçe ve İngilizce. Telefonun diline göre açılır, TR / EN düğmesiyle değişir.
 
 **Oyna:** [minasos.github.io/games](https://minasos.github.io/games/)
 
 © 2026 Minas. Tüm hakları saklıdır. Oyunları linkinden oynayabilir ve linkini paylaşabilirsin. Kodunu, çizimlerini, metinlerini izinsiz kopyalayamaz, değiştiremez, başka yerde yayımlayamazsın. Ayrıntısı `LICENSE` dosyasında.
 
-Yazı tipleri Rammetto, Rubik, Grenze, Grenze Gotisch, Modak, Shantell Sans, Oi ve Playpen Sans. Hepsi SIL Open Font License 1.1 ile lisanslı, metni `yazi-tipleri-lisans.txt` dosyasında.
+Yazı tipleri Rammetto, Rubik, Grenze, Grenze Gotisch, Modak, Shantell Sans, Oi, Playpen Sans ve Devran Harf (Jolly Lodger'dan). Hepsi SIL Open Font License 1.1 ile lisanslı. Devran Döndü'nün online bağlantısı PeerJS, MIT lisanslı. Metinleri `yazi-tipleri-lisans.txt` dosyasında.
 
 ## English
 
-Four one-thumb browser games for your phone. Nothing to install, each game is a single HTML file.
+Four one-thumb browser games for your phone and a new two-player battle. Nothing to install, each game is a single HTML file.
 
 **Hodgepodge** Pick three out of twelve ingredients and out comes a mixed-up monster. Name it, feed it, wash it, dress it up, put it to bed and play three little games. Every day brings a card, a fact and a parcel. It swallows your two options when you can't decide and gives one back, and you can turn its face into stickers. It is scared of empty space, so you fill the page together. Chef Loop counts your daily streak in cucumber slices.
 
@@ -32,7 +34,9 @@ Four one-thumb browser games for your phone. Nothing to install, each game is a 
 
 **Hear Ye** A sheep has gone missing and you are the culprit. Be a vampire or a werewolf and hold out until dawn against villagers with pitchforks, torches and garlic. There are three nights: the field, the snow and the cursed swamp. On the snow night the ponds freeze, villagers slip on the ice, Santa and Loopo drop parcels, and in the end the Mayor's snowman starts walking. Survive a night to unlock the hunter, and finish one without your special power to unlock the plague doctor. See the morning with three different characters and the swamp opens: frogs, mosquitoes, vines that wake up, and in the end a crocodile that has eaten the mayor. Rewards sit on the water lilies. Coins you earn make the powers you like turn up more often. Settings has an eight-way D-pad, a left-handed layout and a switch for the special power. An unfinished night picks up where you left it.
 
-On a computer the arrow keys and the space bar work. The games open in your phone's language, and the TR / EN button switches between Turkish and English.
+**Devran Döndü** (early version) Two caves, two armies, one volcano. Spend your gold on club swingers, slingers and dino riders, put catapults on top of your cave and point at the spot where the volcano should land. Play against the computer or a friend with a room code, no account needed. Only the Stone Age is in for now, and only in Turkish.
+
+On a computer the arrow keys and the space bar work. The first four games open in your phone's language, and the TR / EN button switches between Turkish and English.
 
 © 2026 Minas. All rights reserved. Play the games and share their links as you like. You may not copy, modify or republish the code, art or text without permission. See `LICENSE`.
 
